@@ -42,6 +42,7 @@
         <module>31.0.0</module>
         <module>35.0.0</module>
         <module>41.0.0</module>
+        <module>42.0.0</module>
     </modules>
 
 </project>
