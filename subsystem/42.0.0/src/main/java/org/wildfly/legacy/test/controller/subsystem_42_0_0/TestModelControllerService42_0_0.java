@@ -83,7 +83,7 @@ public class TestModelControllerService42_0_0 extends ModelTestModelControllerSe
 
         super(processType, additionalInit.getStability(), runningModeControl, extensionRegistry.getTransformerRegistry(), persister, validateOpsFilter,
                 ResourceDefinition.builder(ResourceRegistration.of(null, additionalInit.getStability()), NonResolvingResourceDescriptionResolver.INSTANCE).build(),
-                expressionResolver, new ControlledProcessState(true), capabilityRegistry, Controller42x.INSTANCE);
+                expressionResolver, new ControlledProcessState(true), capabilityRegistry, Controller42xBaseline.INSTANCE);
 
         this.mainExtension = mainExtension;
         this.additionalInit = additionalInit;
@@ -181,7 +181,7 @@ public class TestModelControllerService42_0_0 extends ModelTestModelControllerSe
     }
 
     private ProductConfig createProductConfig() {
-        return new ProductConfig("Standalone-42.0.0", "42.0.0", "mail", this.stability);
+        return new ProductConfig("legacy-subsystem-baseline-42.0.0", "42.0.0-baseline", "main", this.stability);
     }
 
     private static class MockContentRepository implements ContentRepository {

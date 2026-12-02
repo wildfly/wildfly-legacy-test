@@ -121,7 +121,7 @@ class TestModelControllerService42_0_0 extends ModelTestModelControllerService {
                 processState,
                 ExpressionResolver.TEST_RESOLVER,
                 capabilityRegistry,
-                Controller42x.INSTANCE
+                Controller42xBaseline.INSTANCE
                );
 
         this.type = type;
@@ -270,7 +270,7 @@ class TestModelControllerService42_0_0 extends ModelTestModelControllerService {
     }
 
     private ProductConfig createProductConfig() {
-        return new ProductConfig("legacy-42.0.0", "42.0.0", "mail", this.stability);
+        return new ProductConfig("legacy-core-baseline-42.0.0", "42.0.0-baseline", "main", this.stability);
     }
 
     private void delay(int sleep) {
