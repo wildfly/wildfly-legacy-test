@@ -40,3 +40,39 @@ jobs:
 
       - name: Build and test
         run: mvn clean install
+
+  adapter-compatibility:
+    name: Compile WF ${{ matrix.adapter }} adapters against Core ${{ matrix.target_core }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - adapter: '42.0.0'
+            target_core: '34.0.0.Final'
+# Add checks for future model controllers that are expected to reuse the WF 42 adapters.
+# For example, once WilFly 43 is release, if we plan to reuse the model controllers, we
+# need to test that they compile using WildFly Core libraries shipped with WildFly 43, hence 35.0.0.Final
+#          - adapter: '42.0.0'
+#            target_core: '35.0.0.Final'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile core and subsystem adapters
+        env:
+          ADAPTER: ${{ matrix.adapter }}
+          TARGET_CORE: ${{ matrix.target_core }}
+        run: |
+          mvn -B -ntp \
+            -pl "core/${ADAPTER},subsystem/${ADAPTER}" -am \
+            "-Dproperty.old.wildfly-core=${TARGET_CORE}" \
+            clean verify
