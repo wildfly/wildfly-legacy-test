@@ -58,6 +58,7 @@ public class LegacyVersions {
         output("wf31");
         output("wf35");
         output("wf41");
+        output("wf42");
     }
 
     private static void output(String version) {
